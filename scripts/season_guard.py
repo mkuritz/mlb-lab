@@ -273,8 +273,11 @@ def main():
     fn(); scan()
     os.makedirs("data", exist_ok=True)
     old = ld("data/season_guard.json", {}) or {}
-    if {k: v for k, v in old.items() if k != "generated"} != json.loads(json.dumps({k: v for k, v in REPORT.items() if k != "generated"}, default=str)):
-        json.dump(REPORT, open("data/season_guard.json", "w"), indent=1, default=str)  # only rewrite when findings change
+    changed = {k: v for k, v in old.items() if k != "generated"} != json.loads(json.dumps({k: v for k, v in REPORT.items() if k != "generated"}, default=str))
+    # SG_HEARTBEAT=1 (preview): also rewrite when the saved report is from an earlier ET day, so "generated" shows the guard ran today.
+    heartbeat = os.environ.get("SG_HEARTBEAT") == "1" and str(old.get("generated", ""))[:10] != NOW.date().isoformat()
+    if changed or heartbeat:
+        json.dump(REPORT, open("data/season_guard.json", "w"), indent=1, default=str)  # rewrite when findings change (or daily heartbeat when SG_HEARTBEAT=1)
     for c in REPORT["conflicts"][:50]: print("::error::season_guard %s" % json.dumps(c))
     for s in REPORT["stale"]: print("::warning::season_guard stale %s" % json.dumps(s))
     for n in REPORT["notes"]: print("::warning::season_guard %s" % n)
