@@ -1,0 +1,26 @@
+/* MLB Lab cleanup 1223 (preview): mobile layout fixes. Additive overrides only. */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
+img, svg, canvas { max-width: 100%; }
+.tw { max-width: 100%; -webkit-overflow-scrolling: touch; }
+main, .card, .note, .phase, .champ { min-width: 0; }
+.card, .note, .phase { overflow-wrap: break-word; }
+.phase > div, .note { min-width: 0; }
+
+/* Free Member sign-up bar: stack text above the buttons on phones so it stays short */
+@media (max-width: 640px) {
+  .sl-bar:not(.sl-trial) { flex-wrap: wrap !important; gap: 8px 10px !important; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)) !important; }
+  .sl-bar:not(.sl-trial) > div:first-child { flex: 1 1 100% !important; min-width: 0 !important; }
+  .sl-bar:not(.sl-trial) > div:first-child b { font-size: 13.5px; }
+  .sl-bar:not(.sl-trial) .sl-acts { flex: 1 1 100% !important; justify-content: flex-end; }
+  .sl-bar .sl-btn { min-height: 40px; display: inline-flex; align-items: center; }
+  /* Float the Ask pill and account button above the sign-up bar */
+  body.mlb-has-bar .sl-intel-pill { bottom: calc(var(--mlb-bar-h, 0px) + 12px) !important; }
+  body.mlb-has-bar .sl-acct { bottom: calc(var(--mlb-bar-h, 0px) + 12px + env(safe-area-inset-bottom)) !important; }
+  body.mlb-has-bar .sl-credit, body.mlb-has-bar footer { scroll-margin-bottom: var(--mlb-bar-h, 0px); }
+  header .top { flex-wrap: wrap; row-gap: 6px; }
+  header .logo { white-space: nowrap; }
+}
+
+/* 1223b: show the "Updated" stamp once, in normal flow under the footer credit, instead of a fixed chip hidden behind the Free Member bar */
+.mlb-updated-chip { position: static !important; display: block; width: max-content; max-width: calc(100% - 24px); margin: -8px auto 14px !important; right: auto !important; bottom: auto !important; }
